@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cory Brautigam — Poems</title>
+<meta name="description" content="A weekly poetry blog.">
+
+<style>
+  :root {
+    --ink: #222;
+    --paper: #fdfcf9;
+    --muted: #6b6b6b;
+    --accent: #7a3b2e;
+    --rule: #e3ddd2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  header h1 {
+    font-size: 2.2em;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+  }
+  header p.tagline {
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 24px;
+  }
+  nav a {
+    color: var(--accent);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.95em;
+    cursor: pointer;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Subscribe box */
+  .subscribe-box {
+    background: #f4efe4;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 50px;
+    text-align: center;
+  }
+  .subscribe-box h3 { margin-top: 0; }
+  .subscribe-box p { color: var(--muted); font-size: 0.95em; margin-bottom: 16px; }
+  .subscribe-form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .subscribe-form input[type="email"] {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1em;
+    width: 260px;
+    max-width: 100%;
+  }
+  .subscribe-form button {
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .subscribe-form button:hover { background: #622f25; }
+
+  /* Poem list */
+  .poem-card {
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+  .poem-card:first-child { padding-top: 0; }
+  .poem-card h2 {
+    margin: 0 0 4px;
+    font-size: 1.5em;
+  }
+  .poem-card .date {
+    color: var(--muted);
+    font-size: 0.85em;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .poem-card .excerpt {
+    white-space: pre-line;
+    color: #333;
+  }
+  .read-more {
+    color: var(--accent);
+    font-size: 0.9em;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* Single poem view */
+  .poem-full h2 { font-size: 1.8em; margin-bottom: 4px; }
+  .poem-full .date { color: var(--muted); font-size: 0.9em; }
+  .poem-full .body {
+    white-space: pre-line;
+    font-size: 1.15em;
+    margin-top: 24px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85em;
+    padding: 30px 24px 60px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cory Brautigam</h1>
+  <p class="tagline">new poems, weekly</p>
+  <nav>
+    <a onclick="showList()">Poems</a>
+    <a onclick="showAbout()">About</a>
+    <a href="#subscribe" onclick="document.querySelector('.subscribe-box').scrollIntoView({behavior:'smooth'})">Subscribe</a>
+  </nav>
+</header>
+
+<main>
+  <div class="subscribe-box" id="subscribe">
+    <h3>Get new poems by email</h3>
+    <p>One email, once a week, whenever a new poem goes up. No spam, unsubscribe anytime.</p>
+
+    <!--
+      REPLACE THIS FORM with your Mailchimp (or Buttondown) embed form.
+      See README.md for step-by-step setup instructions.
+      This placeholder just shows the intended layout.
+    -->
+    <form class="subscribe-form" action="#" method="post" onsubmit="return handleSubscribe(event)">
+      <input type="email" name="EMAIL" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p id="subscribe-note" style="font-size:0.8em; color:var(--muted); margin-top:10px;"></p>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<footer>
+  <p>&copy; <span id="year"></span> Cory Brautigam. All poems are mine — please ask before reprinting.</p>
+</footer>
+
+<script>
+/* =========================================================
+   POEMS DATA
+   Add a new poem by copying the block below and pasting it
+   at the TOP of the array (so it shows up first).
+   Use \n\n for stanza breaks inside the text.
+   ========================================================= */
+const poems = [
+  {
+    title: "Example Poem — Delete Me",
+    date: "2026-12-10",
+    body: `This is where your poem goes.\n\nEach line break is just a new line.\nLeave a blank line between stanzas.\n\nReplace this whole entry with your first real poem,\nthen copy this block each week for the next one.`
+  }
+];
+
+/* ========================= RENDERING ========================= */
+const content = document.getElementById('content');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function formatDate(d) {
+  const date = new Date(d + "T00:00:00");
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function excerpt(text, lines = 3) {
+  return text.split('\n').slice(0, lines).join('\n');
+}
+
+function showList() {
+  window.location.hash = '';
+  render();
+}
+
+function showAbout() {
+  window.location.hash = 'about';
+  render();
+}
+
+function showPoem(i) {
+  window.location.hash = 'poem-' + i;
+  render();
+}
+
+function render() {
+  const hash = window.location.hash.replace('#', '');
+
+  if (hash === 'about') {
+    content.innerHTML = `
+      <span class="back-link" onclick="showList()">&larr; Back to poems</span>
+      <div class="poem-full">
+        <h2>About</h2>
+        <div class="body">Write a short bio here — who you are, what you write about,
+and anything readers should know. Edit this text directly in index.html.</div>
+      </div>`;
+    return;
+  }
+
+  if (hash.startsWith('poem-')) {
+    const i = parseInt(hash.split('-')[1], 10);
+    const p = poems[i];
+    if (!p) { showList(); return; }
+    content.innerHTML = `
+      <span class="back-link" onclick="showList()">&larr; Back to all poems</span>
+      <div class="poem-full">
+        <h2>${p.title}</h2>
+        <span class="date">${formatDate(p.date)}</span>
+        <div class="body">${p.body}</div>
+      </div>`;
+    return;
+  }
+
+  // default: list view
+  content.innerHTML = poems.map((p, i) => `
+    <div class="poem-card" onclick="showPoem(${i})">
+      <h2>${p.title}</h2>
+      <span class="date">${formatDate(p.date)}</span>
+      <div class="excerpt">${excerpt(p.body)}</div>
+      <span class="read-more">Read full poem &rarr;</span>
+    </div>
+  `).join('');
+}
+
+function handleSubscribe(e) {
+  e.preventDefault();
+  document.getElementById('subscribe-note').textContent =
+    "This form isn't connected yet — see README.md to link it to Mailchimp.";
+  return false;
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+
+</body>
+</html>
