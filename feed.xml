@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  This RSS feed powers the "email subscribers when I post" feature.
+  Mailchimp's RSS-to-Email automation checks this file on a schedule
+  (e.g. daily) and emails subscribers automatically when a new <item> appears.
+
+  HOW TO USE EACH WEEK:
+  1. Copy one <item>...</item> block below.
+  2. Paste it just under <!-- NEW ITEMS GO HERE -->
+  3. Edit title, link, pubDate, and description (your poem text).
+  4. Upload this file (and index.html) to your host — see README.md.
+
+  Notes:
+  - pubDate must be in RFC 822 format, e.g.: Thu, 10 Dec 2026 12:00:00 -0600
+  - <link> should point to the matching poem on your site. If you're not
+    using per-poem URLs yet, just link to your homepage.
+  - Keep items in the feed indefinitely, or trim old ones — either is fine.
+-->
+<rss version="2.0">
+<channel>
+  <title>Cory Brautigam — Poems</title>
+  <link>https://example.com/</link>
+  <description>New poems, weekly.</description>
+  <language>en-us</language>
+
+  <!-- NEW ITEMS GO HERE -->
+
+  <item>
+    <title>Example Poem — Delete Me</title>
+    <link>https://example.com/#poem-0</link>
+    <guid>https://example.com/#poem-0</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 -0600</pubDate>
+    <description><![CDATA[
+      This is where your poem goes.<br><br>
+      Each line break is just a new line.<br>
+      Leave a blank line between stanzas.
+    ]]></description>
+  </item>
+
+</channel>
+</rss>
