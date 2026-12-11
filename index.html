@@ -166,8 +166,10 @@
       See README.md for step-by-step setup instructions.
       This placeholder just shows the intended layout.
     -->
-    <form class="subscribe-form" action="#" method="post" onsubmit="return handleSubscribe(event)">
-      <input type="email" name="EMAIL" placeholder="you@example.com" required>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/brautigam" method="post" class="subscribe-form">
+      <label for="email">Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+      <input type="hidden" value="1" name="embed" />
       <button type="submit">Subscribe</button>
     </form>
     <p id="subscribe-note" style="font-size:0.8em; color:var(--muted); margin-top:10px;"></p>
