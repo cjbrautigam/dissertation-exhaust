@@ -53,45 +53,6 @@
     margin: 0 auto;
     padding: 40px 24px 80px;
   }
-
-  /* Subscribe box */
-  .subscribe-box {
-    background: #f4efe4;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 24px;
-    margin-bottom: 50px;
-    text-align: center;
-  }
-  .subscribe-box h3 { margin-top: 0; }
-  .subscribe-box p { color: var(--muted); font-size: 0.95em; margin-bottom: 16px; }
-  .subscribe-form {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .subscribe-form input[type="email"] {
-    padding: 10px 14px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 1em;
-    width: 260px;
-    max-width: 100%;
-  }
-  .subscribe-form button {
-    padding: 10px 20px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 1em;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .subscribe-form button:hover { background: #622f25; }
-
   /* Poem list */
   .poem-card {
     border-bottom: 1px solid var(--rule);
@@ -152,29 +113,10 @@
   <nav>
     <a onclick="showList()">Poems</a>
     <a onclick="showAbout()">About</a>
-    <a href="#subscribe" onclick="document.querySelector('.subscribe-box').scrollIntoView({behavior:'smooth'})">Subscribe</a>
   </nav>
 </header>
 
 <main>
-  <div class="subscribe-box" id="subscribe">
-    <h3>Get new poems by email</h3>
-    <p>One email, once a week, whenever a new poem goes up. No spam, unsubscribe anytime.</p>
-
-    <!--
-      REPLACE THIS FORM with your Mailchimp (or Buttondown) embed form.
-      See README.md for step-by-step setup instructions.
-      This placeholder just shows the intended layout.
-    -->
-    <form action="https://buttondown.com/api/emails/embed-subscribe/brautigam" method="post" class="subscribe-form">
-      <label for="email">Email</label>
-      <input type="email" name="email" placeholder="you@example.com" required />
-      <input type="hidden" value="1" name="embed" />
-      <button type="submit">Subscribe</button>
-    </form>
-    <p id="subscribe-note" style="font-size:0.8em; color:var(--muted); margin-top:10px;"></p>
-  </div>
-
   <div id="content"></div>
 </main>
 
@@ -262,13 +204,6 @@ and anything readers should know. Edit this text directly in index.html.</div>
       <span class="read-more">Read full poem &rarr;</span>
     </div>
   `).join('');
-}
-
-function handleSubscribe(e) {
-  e.preventDefault();
-  document.getElementById('subscribe-note').textContent =
-    "This form isn't connected yet — see README.md to link it to Mailchimp.";
-  return false;
 }
 
 window.addEventListener('hashchange', render);
